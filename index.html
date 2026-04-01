@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Corner Billing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar: Categories -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h1>Food Corner<span>.</span></h1>
+            </div>
+            <nav class="category-nav">
+                <button class="cat-btn active" data-category="breakfast">
+                    <span class="icon">🍳</span> Breakfast
+                </button>
+                <button class="cat-btn" data-category="lunch">
+                    <span class="icon">🍛</span> Lunch
+                </button>
+                <button class="cat-btn" data-category="snacks">
+                    <span class="icon">🥪</span> Evening Snacks
+                </button>
+                <button class="cat-btn" data-category="hotDrinks">
+                    <span class="icon">☕</span> Hot Drinks
+                </button>
+                <button class="cat-btn" data-category="coldDrinks">
+                    <span class="icon">🥤</span> Cold Drinks
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content: Menu Grid -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search menu items...">
+                </div>
+                <div class="current-time" id="time-display">12:30 PM</div>
+            </header>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Items will be injected here via JS -->
+            </div>
+        </main>
+
+        <!-- Right Panel: Billing Cart -->
+        <aside class="cart-panel">
+            <div class="cart-header">
+                <h2>Current Order</h2>
+                <span class="order-id">#ORD-001</span>
+            </div>
+
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items injected here -->
+                <div class="empty-state">
+                    <p>No items added yet</p>
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <h3>Payment Mode</h3>
+                <div class="payment-modes">
+                    <button class="mode-btn active" data-mode="cash">💵 Cash</button>
+                    <button class="mode-btn" data-mode="student">🎓 Student</button>
+                    <button class="mode-btn" data-mode="dept">🏢 Dept</button>
+                </div>
+
+                <div class="payment-input-area" id="payment-input-area" style="display: none;">
+                    <div class="input-group">
+                        <input type="text" id="account-id" placeholder="Enter ID / Scan Card">
+                        <button id="verify-btn">Verify</button>
+                    </div>
+                    <div class="account-info" id="account-info"></div>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (5%)</span>
+                    <span id="tax">₹0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">₹0.00</span>
+                </div>
+                <button class="checkout-btn" id="print-btn">
+                    Print Bill
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Print Modal Overlay -->
+    <div class="modal-overlay" id="print-modal">
+        <div class="modal-content">
+            <div class="receipt-header">
+                <h2>Food Corner</h2>
+                <p>Bill Receipt</p>
+            </div>
+            <div class="receipt-body" id="receipt-body">
+                <!-- Receipt details -->
+            </div>
+            <div class="receipt-footer">
+                <p>Thank you!</p>
+                <button class="close-btn" id="close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
